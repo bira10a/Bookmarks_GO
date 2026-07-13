@@ -13,13 +13,14 @@ func main() {
 Menu:
 	for {
 		variant := getMenu()
-		fmt.Printf("Ваш вариант %d \n", variant)
 
 		switch variant {
 		case 1:
 			showBookmarks(bookmarks)
 		case 2:
 			bookmarks = addNewBookmark(bookmarks)
+		case 3:
+			bookmarks = deleteBookmarks(bookmarks)
 		case 4:
 			break Menu
 		}
@@ -54,5 +55,14 @@ func addNewBookmark(bookmark mapString) mapString {
 	fmt.Print("Введите ссылку: ")
 	fmt.Scan(&newValueBookmark)
 	bookmark[newKeyBookmark] = newValueBookmark
+	return bookmark
+}
+
+func deleteBookmarks(bookmark mapString) mapString {
+	var keyBookmark string
+	fmt.Print("Введите название ссылки, которую хотите удалить: ")
+	fmt.Scan(&keyBookmark)
+
+	delete(bookmark, keyBookmark)
 	return bookmark
 }
