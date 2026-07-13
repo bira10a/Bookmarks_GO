@@ -1,12 +1,13 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 type mapString = map[string]string
 
 func main() {
 	bookmarks := mapString{}
-	fmt.Println(bookmarks)
 	fmt.Println("Приложение Просмотр и добавление закладок")
 
 Menu:
@@ -15,6 +16,8 @@ Menu:
 		fmt.Printf("Ваш вариант %d \n", variant)
 
 		switch variant {
+		case 1:
+			showBookmarks(bookmarks)
 		case 4:
 			break Menu
 		}
@@ -29,4 +32,14 @@ func getMenu() int {
 	fmt.Println("Нажмите 4 для выхода")
 	fmt.Scan(&variant)
 	return variant
+}
+
+func showBookmarks(bookmark mapString) {
+	if len(bookmark) == 0 {
+		fmt.Println("Закладок ещё нет")
+	}
+
+	for key, value := range bookmark {
+		fmt.Println(key+":", value)
+	}
 }
