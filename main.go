@@ -18,6 +18,8 @@ Menu:
 		switch variant {
 		case 1:
 			showBookmarks(bookmarks)
+		case 2:
+			bookmarks = addNewBookmark(bookmarks)
 		case 4:
 			break Menu
 		}
@@ -42,4 +44,15 @@ func showBookmarks(bookmark mapString) {
 	for key, value := range bookmark {
 		fmt.Println(key+":", value)
 	}
+}
+
+func addNewBookmark(bookmark mapString) mapString {
+	var newKeyBookmark string
+	var newValueBookmark string
+	fmt.Print("Введите новое название: ")
+	fmt.Scan(&newKeyBookmark)
+	fmt.Print("Введите ссылку: ")
+	fmt.Scan(&newValueBookmark)
+	bookmark[newKeyBookmark] = newValueBookmark
+	return bookmark
 }
